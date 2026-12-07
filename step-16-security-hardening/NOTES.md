@@ -1,4 +1,4 @@
-Live MCP URL: https://learn-mcp-step-16.<your-subdomain>.workers.dev/mcp
+Live MCP URL: https://learn-mcp-step-16.taha12ok-mcp.workers.dev/mcp
 
 # Step 16 - Security Hardening Notes
 
