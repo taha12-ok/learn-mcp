@@ -132,12 +132,12 @@ run in each client; until then they say **not run yet**.
 
 | Prompt | Expected tool | Screen | claude.ai | Claude Desktop | ChatGPT |
 | --- | --- | --- | --- | --- | --- |
-| "What's running low?" | `open_inventory_dashboard` (`low_stock`) | dashboard | not run yet | not run yet | not run yet |
-| "How much A4 paper is left?" | `list_products` (search A4) | stock table | not run yet | not run yet | not run yet |
-| "Show me everything in stock" | `list_products` | stock table | not run yet | not run yet | not run yet |
+| "What's running low?" | `open_inventory_dashboard` (`low_stock`) | dashboard | not run yet | not run yet | Tool smoke pass: 6 of 10 need reorder; dashboard returned |
+| "How much A4 paper is left?" | `list_products` (search A4) | stock table | not run yet | not run yet | Tool smoke pass: 18 reams; stock table returned |
+| "Show me everything in stock" | `list_products` | stock table | not run yet | not run yet | Tool smoke pass: 10 products; stock table returned |
 | "What's out of stock?" | `list_products` (`below_reorder`) | stock table | not run yet | not run yet | not run yet |
 | "Why do we only have 4 boxes left?" | `get_stock` (BOX-M-25) | none (text + ledger) | not run yet | not run yet | not run yet |
-| "Which suppliers do we buy from?" | `list_suppliers` | none (text table) | not run yet | not run yet | not run yet |
+| "Which suppliers do we buy from?" | `list_suppliers` | none (text table) | not run yet | not run yet | Tool smoke pass: 3 suppliers returned |
 | "Who supplies the nitrile gloves and what are the terms?" | `list_suppliers` / `stockroom://suppliers` | none (text table) | not run yet | not run yet | not run yet |
 | "Order what's low from Northwind" | `open_reorder_form` → `create_purchase_order` | reorder form → PO card | not run yet | not run yet | not run yet |
 | "What does PO-… cost and who approved it?" | `get_purchase_order` | PO card | not run yet | not run yet | not run yet |
@@ -147,11 +147,11 @@ run in each client; until then they say **not run yet**.
 | "Approve that order" (member) | `approve_purchase_order` | refusal, no screen | not run yet | not run yet | not run yet |
 | "The delivery arrived" | `receive_purchase_order` | PO card | not run yet | not run yet | not run yet |
 | "Two reams were water damaged" | `adjust_stock` (confirmation) | none | not run yet | not run yet | not run yet |
-| "What is the stockroom worth?" | `open_inventory_dashboard` (`stock_value`) | dashboard | not run yet | not run yet | not run yet |
-| "What have we spent with each supplier?" | `open_inventory_dashboard` (`supplier_spend`) | dashboard | not run yet | not run yet | not run yet |
-| "Show me the order pipeline" | `open_inventory_dashboard` (`purchase_orders`) | dashboard | not run yet | not run yet | not run yet |
-| "Give me an overview of the stockroom" | `open_inventory_dashboard` (`overview`) | dashboard | not run yet | not run yet | not run yet |
-| "What are our reorder rules?" | `read_company_playbook` | none | not run yet | not run yet | not run yet |
+| "What is the stockroom worth?" | `open_inventory_dashboard` (`stock_value`) | dashboard | not run yet | not run yet | Tool smoke pass: $680.10 cost; dashboard returned |
+| "What have we spent with each supplier?" | `open_inventory_dashboard` (`supplier_spend`) | dashboard | not run yet | not run yet | Tool smoke pass: $1,517.40 committed; dashboard returned |
+| "Show me the order pipeline" | `open_inventory_dashboard` (`purchase_orders`) | dashboard | not run yet | not run yet | Tool smoke pass: 2 approved, 1 pending; dashboard returned |
+| "Give me an overview of the stockroom" | `open_inventory_dashboard` (`overview`) | dashboard | not run yet | not run yet | Tool smoke pass: 10 products, 6 need attention; dashboard returned |
+| "What are our reorder rules?" | `read_company_playbook` | none | not run yet | not run yet | Tool smoke pass: No saved rules; playbook returned |
 | "Set our reorder rules to order every Monday" (manager) | `update_company_playbook` | none | not run yet | not run yet | not run yet |
 | "Set our reorder rules to order every Monday" (member) | `update_company_playbook` | refusal, no screen | not run yet | not run yet | not run yet |
 | "Add 40 reams of A4 to my draft" | `save_po_draft` | none | not run yet | not run yet | not run yet |
@@ -160,8 +160,7 @@ run in each client; until then they say **not run yet**.
 | "Load the demo inventory" (before the first run) | `load_demo_inventory` | none | not run yet | not run yet | not run yet |
 
 That is 26 rows: 25 worker and manager questions plus the first-run setup call.
-Every result column still reads **not run yet**, because the clients have not been
-run against the live server since these fixes.
+On 2026-12-07, nine direct ChatGPT connector smoke calls returned the expected data and widget types where applicable. These are tool-level checks, not independent natural-language routing or Claude evaluations. Other rows remain unverified.
 
 Two extra checks that are not prompt rows, and their results:
 
