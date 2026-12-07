@@ -34,6 +34,9 @@ jobs:
           cache: npm
           cache-dependency-path: step-21-capstone-mcp-app/package-lock.json
 
+      - name: Pin npm installer
+        run: npm install --global npm@11.6.2
+
       - name: Install
         run: npm ci
 
