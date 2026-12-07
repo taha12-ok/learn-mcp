@@ -3,8 +3,8 @@
 Live MCP URL: `https://learn-mcp-step-21.taha12ok-mcp.workers.dev/mcp`
 (Live version: `https://learn-mcp-step-21.taha12ok-mcp.workers.dev/version`)
 
-Demo video (up to 3 minutes): _not recorded yet — add the link here before submitting_
-Project defence recording (up to 10 minutes): https://drive.google.com/file/d/1lakMQHIJ8XfzcMVr6oF3MNbDRZkYnwCw/view?usp=sharing
+Demo video: https://drive.google.com/file/d/1CVZXeqW5VNtbFMbENvDwD5b2Fe8JtyMC/view?usp=sharing
+Project defence recording : https://drive.google.com/file/d/1lakMQHIJ8XfzcMVr6oF3MNbDRZkYnwCw/view?usp=sharing
 
 ## 1. What this product is
 
