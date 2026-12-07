@@ -2,7 +2,8 @@
 
 Live `/mcp` URL: `https://learn-mcp-step-10.taha12ok-mcp.workers.dev/mcp`
 
-Date: 2 December 2026
+## Project defence
+- Link: https://drive.google.com/file/d/1bO7E2AupMWkfo3YzgiWITHb1K8Xoa7rV/view?usp=sharing
 
 ## Client support at the time of writing
 
