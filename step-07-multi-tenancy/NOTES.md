@@ -73,3 +73,9 @@ npm run deploy
 - **Extra bindings added by Wrangler.** `d1 create` and `kv namespace create` added a duplicate D1 binding and `"remote": true`. I removed both so local tests never touch real KV.
 - **Screenshots must be named in lowercase** (`claude.png`, `chatgpt.png`), because `.PNG` and `.png` are different names on GitHub.
 - [FILL: add anything else that went wrong in step 07 and how you fixed it]
+
+## Recorded live ChatGPT evidence (learner-provided transcript)
+
+- `seed_my_company_data`: reported successful for Taha Shabbir's company: 6 customers, 11 products, 26 orders, 34 order lines, 6 customer cities, revenue 3,127 (currency not returned).
+- Company/tier lookup: tier was not verified; company lookup did not return a verified tool result.
+- This evidence does not establish cross-tenant isolation, dedicated routing, or automated test success.
