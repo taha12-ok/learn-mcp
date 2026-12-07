@@ -1,8 +1,7 @@
 # Step 08: Search by Meaning with pgvector: Answers That Cite or Abstain
 
-Live `/mcp` URL: `https://learn-mcp-step-08.taha12ok-mcp.workers.dev/mcp`
-
-Date: 1 December 2026
+## Project defence
+- Link: https://drive.google.com/file/d/18o8RfYNUPiQj062wl-Dh4uJK-q1fYnC7/view?usp=sharing
 
 ## What this step adds
 
