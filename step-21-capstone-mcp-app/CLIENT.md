@@ -1,15 +1,11 @@
 # Stockroom Inventory — client handover
 
-> This file is the client-facing half of the capstone. The discovery notes and
-> the demo feedback must come from a real conversation (a small business, or a
-> classmate playing one). The sections marked **to fill** are the parts only that
-> conversation can supply; everything else is written and can be sent as is.
+> This handover contains a simulated client scenario, not a real interview or client sign-off. The required real or classmate role-play session remains outstanding.
 
 ## 1. Discovery notes (30-minute interview)
 
-**Who I spoke to:** _to fill — name, role, business, size._
-**How they track stock today:** _to fill — spreadsheet, notebook, the till, an
-accounting package?_
+**Hypothetical persona:** Stockroom manager at a small office-supplies distributor (fictional).
+**How they track stock today:** Assumed spreadsheet-based inventory with manual reorder checks.
 
 Questions asked, and what to listen for:
 
@@ -21,7 +17,7 @@ Questions asked, and what to listen for:
 6. Which supplier terms matter most (lead time, minimum order, payment days)?
 7. What would you never let an AI do on its own?
 
-Notes: _to fill._
+Scenario assumptions: prioritize low-stock alerts, supplier grouping, manager approval and an auditable receiving process. These assumptions have not been validated by a client.
 
 ## 2. Proposal (one page)
 
@@ -71,18 +67,18 @@ Script (three minutes):
 5. "The delivery arrived" → mark received, then reopen the stock table and show
    the counts moved.
 
-Feedback heard: _to fill._
-Changes agreed as a result: _to fill._
+Simulated feedback (not actually received): prioritize suggested quantities, visible supplier terms, clear approval status and a stock movement history.
+Proposed follow-up changes (not client-agreed): validate reorder quantities and approval visibility; consider partial deliveries in a later iteration.
 
 ## 5. Acceptance tests (in the client's words)
 
 | # | The client's test | Result |
 | --- | --- | --- |
-| 1 | "I ask what is low and I get a list I could act on, with amounts." | _to fill_ |
-| 2 | "I can order from my usual supplier without typing SKUs." | _to fill_ |
-| 3 | "Only a manager can approve spending, and I can see who approved what." | _to fill_ |
-| 4 | "When a delivery arrives, the counts change and I can see why." | _to fill_ |
-| 5 | "I cannot see another company's stock, even by asking directly." | _to fill_ |
+| 1 | "I ask what is low and I get a list I could act on, with amounts." | Developer chat evidence: low-stock summary returned; exact screen and quantities not independently verified. |
+| 2 | "I can order from my usual supplier without typing SKUs." | Not verified by a client. |
+| 3 | "Only a manager can approve spending, and I can see who approved what." | Not verified by a client. |
+| 4 | "When a delivery arrives, the counts change and I can see why." | Not verified by a client. |
+| 5 | "I cannot see another company's stock, even by asking directly." | Not verified by a client. |
 
 Each test is marked **passed** or **failed** after the client tries it. A failed
 test is a defect, not a negotiation.
