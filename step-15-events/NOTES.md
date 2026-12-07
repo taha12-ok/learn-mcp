@@ -1,5 +1,8 @@
 https://learn-mcp-step-15.taha12ok-mcp.workers.dev/mcp
 
+## Project defence
+- Link: https://drive.google.com/file/d/1OvYoYQ1BwhYv8Vz18QpHrObcwE4ySQIm/view?usp=sharing
+
 # Step 15: Events — notes
 
 ## Support status (client matrix)
