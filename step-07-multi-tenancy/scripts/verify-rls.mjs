@@ -13,16 +13,15 @@
  *   3. a query with no company set sees nothing at all (fails closed);
  *   4. a query that forgets `where org_id = ...` still returns only its own rows,
  *      which is the bug row-level security exists to survive;
- *   5. a policy without WITH CHECK is caught by test 2 (it is planted, seen, and
- *      rolled back);
- *   6. a query run outside a tenant transaction is caught by test 3.
+ *   5. no policies are altered during testing.
  *
- * It touches only rows whose org_id is matrix-a or matrix-b, and removes them at
+ * It touches only rows whose org_id is a unique matrix-a or matrix-b test identifier, and removes them at
  * the end, so it is safe on the development branch. Never run it against a
  * production branch that holds a client's data.
  */
 import { existsSync, readFileSync } from "node:fs";
 import { Client } from "pg";
+import { randomUUID } from "node:crypto";
 
 const TABLES = [
   "staging.flat_sales",
@@ -33,8 +32,9 @@ const TABLES = [
   "public.order_items",
 ];
 
-const TENANT_A = "matrix-a";
-const TENANT_B = "matrix-b";
+const runId = randomUUID();
+const TENANT_A = `matrix-a-${runId}`;
+const TENANT_B = `matrix-b-${runId}`;
 const ORGS = [TENANT_A, TENANT_B];
 
 function readDevVars(name) {
@@ -148,9 +148,12 @@ const refuses = async (work) => {
 };
 
 async function main() {
-  console.log(`Data matrix against ${connectionString.replace(/:[^:@/]+@/, ":***@")}\n`);
+  console.log("Data matrix against configured development database\n");
 
-  await removePlantedRows();
+  await asTenant(null, async (client) => {
+    const { rows } = await client.query("select rolsuper, rolbypassrls from pg_roles where rolname = current_user");
+    if (rows[0]?.rolsuper || rows[0]?.rolbypassrls) throw new Error("Use a non-superuser role without BYPASSRLS");
+  });
   await plantRows();
   console.log("1. Reads: one company never sees another company's rows");
   for (const table of TABLES) {
@@ -172,7 +175,7 @@ async function main() {
   });
 
   console.log("\n3. No company set: the query sees nothing (fails closed)");
-  for (const table of ["public.orders", "public.customers", "staging.flat_sales"]) {
+  for (const table of TABLES) {
     const { rows } = await asTenant(null, (client) =>
       client.query(`select count(*)::int as total from ${table}`),
     );
@@ -188,35 +191,11 @@ async function main() {
     return rows;
   });
   check(
-    leaked.every((row) => row.org_id === TENANT_A),
+    leaked.length === 1 && leaked.every((row) => row.org_id === TENANT_A),
     `public.orders: unfiltered query returned ${leaked.length} row(s), all ${TENANT_A}`,
   );
 
-  console.log("\n5. Planted bug: a table whose policy was dropped is caught by tests 1 and 2");
-  await asTenant(TENANT_A, async (client) => {
-    await client.query("drop policy tenant_isolation on public.orders");
-
-    const visible = await countRows(client, "public.orders", TENANT_B);
-    const inserted = await refuses(() =>
-      client.query(
-        "insert into public.orders (org_id, order_id, order_date, customer_id) values ($1, $2, '2026-01-06', $3)",
-        [TENANT_B, "order-a-forged-2", "cust-b"],
-      ),
-    );
-
-    // Both leaks are what the matrix reports: test 1 for the read and test 2 for
-    // the write. The policy is put back before the transaction commits, and the
-    // forged row is removed with the rest of the planted rows.
-    check(visible === 1, `public.orders: with no policy, ${visible} other-company row(s) visible (bug caught)`);
-    check(!inserted, "public.orders: with no policy, a write for another company is possible (bug caught)");
-
-    await client.query(
-      "create policy tenant_isolation on public.orders using (org_id = current_setting('app.tenant_id', true)) with check (org_id = current_setting('app.tenant_id', true))",
-    );
-    await client.query("delete from public.order_items where org_id = $1", [TENANT_B]);
-    await client.query("delete from public.orders where org_id = $1", [TENANT_B]);
-  });
-
+  // Never drop policies in an isolation test: RLS without a policy denies all rows.
   await removePlantedRows();
 
   console.log(
