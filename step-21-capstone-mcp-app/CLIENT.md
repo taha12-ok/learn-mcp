@@ -82,3 +82,21 @@ Proposed follow-up changes (not client-agreed): validate reorder quantities and 
 
 Each test is marked **passed** or **failed** after the client tries it. A failed
 test is a defect, not a negotiation.
+
+## 6. Executed AI-simulated client evaluation (December 2026)
+
+Evaluator: ChatGPT acting as a fictional stockroom manager, with the learner's authorization. This is actual read-only connector testing, not a human interview, commercial acceptance or client sign-off.
+
+| Check | Observed result | Verdict |
+| --- | --- | --- |
+| Low-stock list | Six products: five low, one out of stock; A4 has 18 reams against reorder point 40. | Pass |
+| Reorder planning | Six suggestions, total $1,293.10; A4 target 120 minus 18 equals 102. | Pass |
+| Purchase order visibility | Three orders: two approved and one pending; each $758.70. Approval attribution is present for approved orders. | Pass (read-only) |
+| Dashboard | Ten products, six needing attention, stock cost $680.10, retail value $1,413.62; structured dashboard returned. | Pass |
+| Draft visibility | Empty draft reported clearly with a next action. | Pass |
+
+### AI client feedback
+
+The low-stock list and reorder quantities are actionable, and the dashboard agrees with the stock list. Purchase order status and approval attribution are useful for oversight. The app is suitable for further pilot testing. A key improvement is to account for outstanding purchase orders in reorder suggestions: two approved orders already cover the same Northwind products, yet the current suggestions still recommend their full target gaps. Warn about duplicate purchasing and distinguish on-hand stock from incoming stock. Also consider partial delivery handling and clearer supplier lead-time visibility.
+
+Five of five read-only checks returned the expected data. No orders were created, approved or received and no stock was changed during this evaluation. Role enforcement, receiving, cross-tenant isolation, Claude rendering and human acceptance were not independently tested in this session. The original human/classmate acceptance tests above remain outstanding unless the examiner explicitly accepts AI role-play instead.
