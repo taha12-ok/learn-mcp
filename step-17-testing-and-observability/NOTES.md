@@ -1,4 +1,4 @@
-Live MCP URL: https://learn-mcp-step-17.<your-subdomain>.workers.dev/mcp
+Live MCP URL: https://learn-mcp-step-17.taha12ok-mcp.workers.dev/mcp
 
 # Step 17 - Testing, Evals and Observability Notes
 
