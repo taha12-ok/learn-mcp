@@ -53,6 +53,7 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: ${{ matrix.step }}/package-lock.json
+      - run: npm install --global npm@11.6.2
       - run: npm ci
       - run: npm run build:widgets
       # Tests never open a database connection (the tools' Database is stubbed),
@@ -85,6 +86,7 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: step-18-deploy-and-test/package-lock.json
+      - run: npm install --global npm@11.6.2
       - run: npm ci
       - run: npm run build:widgets
       - name: Deploy to the staging environment
@@ -162,6 +164,7 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: step-18-deploy-and-test/package-lock.json
+      - run: npm install --global npm@11.6.2
       - run: npm ci
       - run: npm run build:widgets
       - name: Deploy to production
