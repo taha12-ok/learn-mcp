@@ -79,3 +79,17 @@ npm run deploy
 - `seed_my_company_data`: reported successful for Taha Shabbir's company: 6 customers, 11 products, 26 orders, 34 order lines, 6 customer cities, revenue 3,127 (currency not returned).
 - Company/tier lookup: tier was not verified; company lookup did not return a verified tool result.
 - This evidence does not establish cross-tenant isolation, dedicated routing, or automated test success.
+
+
+## Static isolation verification (2026-12-07)
+
+Seven source-level assertions were independently executed against the committed SQL and TypeScript (equivalent to the assertions in test/tenant-isolation.test.ts, not a Vitest run):
+- force RLS: PASS
+- policies: PASS
+- fail closed: PASS
+- demo read only: PASS
+- views and truncate: PASS
+- transaction: PASS
+- hyperdrive: PASS
+
+The live PostgreSQL matrix still requires a development database and a non-BYPASSRLS role. Static checks do not establish live cross-tenant isolation or enterprise routing.
