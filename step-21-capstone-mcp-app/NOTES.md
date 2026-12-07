@@ -265,3 +265,8 @@ Written in the first person, because a defence asks what I changed and why.
   credentials it held are rotated: a file removed from tracking is still in the
   repository's history. This is the one change that is not about features, and it
   is the one that would have failed the step outright.
+
+
+## Additional live connector checks (2026-12-07)
+
+Eight further direct read-only checks returned successfully: below-reorder filter (5 low, 1 out); BOX-M-25 ledger (5 received minus 1 sold = 4); reorder form (6 products, 3 suppliers, no save); pending orders (1); all orders (3); existing approved PO card ($758.70, approver recorded); reorder suggestions (6, $1,293.10); draft lookup (empty, expected response). These are connector smoke checks, not full end-to-end prompt or role-isolation tests. No orders or stock were changed by these checks.
